@@ -25,7 +25,9 @@ function install_helper_shims(){
 
 function remove_helper_shims(){
   rm -f "$SUPERVISOR_FILE" "$SUDO_FILE" "$SYSTEMCTL_FILE"
-  [ "$model" = "K1_2025" ] && rm -f "$SUPERVISOR_OPT_FILE"
+  if [ "$model" = "K1_2025" ]; then
+    rm -f "$SUPERVISOR_OPT_FILE"
+  fi
 }
 
 function moonraker_nginx_message(){
